@@ -1,0 +1,32 @@
+/* Estilos para Alistamento Militar:style.css */
+
+/* Estilos personalizados */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f0f4f8; /* Fundo claro */
+}
+.container-card {
+    background-color: white;
+    box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1);
+    max-width: 900px;
+}
+.btn-primary {
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+.btn-primary:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+.btn-green-br {
+    background-color: #008000; /* Verde Bandeira */
+}
+.btn-green-br:hover {
+    background-color: #006400;
+}
+.btn-blue-br {
+    background-color: #000080; /* Azul Marinho */
+}
+.btn-blue-br:hover {
+    background-color: #000066;
+}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Alistamento Militar Brasileiro</title>
+    <!-- Carrega Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carrega fonte Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Carrega estilos customizados -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="p-4 md:p-8 min-h-screen flex items-center justify-center">
+
+    <div id="app-container" class="w-full">
+        <!-- Main Content Area -->
+        <div class="container-card mx-auto p-6 md:p-10 rounded-xl">
+
+            <!-- View 1: Home Page -->
+            <section id="home-view" class="view">
+                <div class="text-center mb-8">
+                    <h1 class="text-4xl font-extrabold text-[#000080] mb-2">
+                        Serviço Militar Brasileiro
+                    </h1>
+                    <p class="text-lg text-gray-600">Simulador de Alistamento Online</p>
+                    <hr class="mt-4 border-t-2 border-[#008000] mx-auto w-24">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Botão Alistamento Masculino -->
+                    <button onclick="showView('form-masculino')"
+                            class="btn-primary btn-green-br text-white p-6 rounded-lg text-xl font-semibold hover:scale-[1.02]">
+                        Alistamento Brasileiro Masculino
+                    </button>
+
+                    <!-- Botão Alistamento Feminino -->
+                    <button onclick="showView('form-feminino')"
+                            class="btn-primary btn-blue-br text-white p-6 rounded-lg text-xl font-semibold hover:scale-[1.02]">
+                        Alistamento Brasileiro Feminino
+                    </button>
+
+                    <!-- Botão Problema de Saúde -->
+                    <button onclick="showView('form-saude')"
+                            class="btn-primary bg-yellow-600 text-white p-6 rounded-lg text-xl font-semibold hover:scale-[1.02]">
+                        Problema de Saúde (Dispensa)
+                    </button>
+                </div>
+
+                <div class="mt-8 text-center text-sm text-gray-500">
+                    <p>Este é um simulador. O alistamento oficial deve ser feito no site do Exército Brasileiro.</p>
+                </div>
+            </section>
+
+            <!-- View 2: Alistamento Masculino Form -->
+            <section id="form-masculino-view" class="view hidden">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-2 text-[#008000]">Alistamento Masculino</h2>
+                <form id="form-masculino" onsubmit="handleFormSubmit(event, 'Masculino')">
+                    <div class="space-y-4">
+                        <label class="block">
+                            <span class="text-gray-700">Nome Completo:</span>
+                            <input type="text" id="nome-masculino" required
+                                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#008000] focus:ring focus:ring-[#008000] focus:ring-opacity-50 p-2 border">
+                        </label>
+                        <label class="block">
+                            <span class="text-gray-700">Data de Nascimento:</span>
+                            <input type="date" id="data-nascimento-masculino" required
+                                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#008000] focus:ring focus:ring-[#008000] focus:ring-opacity-50 p-2 border">
+                        </label>
+                        <label class="block">
+                            <span class="text-gray-700">Cidade e Estado (Ex: São Paulo, SP):</span>
+                            <input type="text" id="cidade-masculino" required
+                                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#008000] focus:ring focus:ring-[#008000] focus:ring-opacity-50 p-2 border">
+                        </label>
+                        <label class="block">
+                            <span class="text-gray-700">Informações Adicionais (Opcional):</span>
+                            <textarea id="adicional-masculino" rows="3"
+                                      class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#008000] focus:ring focus:ring-[#008000] focus:ring-opacity-50 p-2 border"></textarea>
+                        </label>
+                    </div>
+                    <div class="flex space-x-4 mt-6">
+                        <button type="submit" class="btn-primary btn-green-br text-white p-3 rounded-lg font-semibold w-full">
+                            Verificar Elegibilidade
+                        </button>
+                        <button type="button" onclick="showView('home')" class="btn-primary bg-gray-500 text-white p-3 rounded-lg font-semibold w-1/3">
+                            Voltar
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- View 3: Alistamento Feminino Form -->
+            <section id="form-feminino-view" class="view hidden">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-2 text-[#000080]">Alistamento Feminino (Voluntário)</h2>
+                <form id="form-feminino" onsubmit="handleFormSubmit(event, 'Feminino')">
+                    <div class="space-y-4">
+                        <label class="block">
+                            <span class="text-gray-700">Nome Completo:</span>
+                            <input type="text" id="nome-feminino" required
+                                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#000080] focus:ring focus:ring-[#000080] focus:ring-opacity-50 p-2 border">
+                        </label>
+                        <label class="block">
+                            <span class="text-gray-700">Data de Nascimento:</span>
+                            <input type="date" id="data-nascimento-feminino" required
+                                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#000080] focus:ring focus:ring-[#000080] focus:ring-opacity-50 p-2 border">
+                        </label>
+                        <label class="block">
+                            <span class="text-gray-700">Cidade e Estado (Ex: Rio de Janeiro, RJ):</span>
+                            <input type="text" id="cidade-feminino" required
+                                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#000080] focus:ring focus:ring-[#000080] focus:ring-opacity-50 p-2 border">
+                        </label>
+                        <label class="block">
+                            <span class="text-gray-700">Informações Adicionais (Opcional):</span>
+                            <textarea id="adicional-feminino" rows="3"
+                                      class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#000080] focus:ring focus:ring-[#000080] focus:ring-opacity-50 p-2 border"></textarea>
+                        </label>
+                    </div>
+                    <div class="flex space-x-4 mt-6">
+                        <button type="submit" class="btn-primary btn-blue-br text-white p-3 rounded-lg font-semibold w-full">
+                            Verificar Elegibilidade
+                        </button>
+                        <button type="button" onclick="showView('home')" class="btn-primary bg-gray-500 text-white p-3 rounded-lg font-semibold w-1/3">
+                            Voltar
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- View 4: Problema de Saúde Form -->
+            <section id="form-saude-view" class="view hidden">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-2 text-yellow-600">Dispensa por Problema de Saúde</h2>
+                <form id="form-saude" onsubmit="handleFormSubmit(event, 'Saude')">
+                    <div class="space-y-4">
+                        <p class="text-gray-700 mb-4">Selecione o problema de saúde que pode ser motivo de dispensa do Serviço Militar:</p>
+                        
+                        <label class="block">
+                            <span class="text-gray-700">Problema de Saúde:</span>
+                            <select id="problema-saude" required
+                                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-yellow-600 focus:ring focus:ring-yellow-600 focus:ring-opacity-50 p-2 border">
+                                <option value="" disabled selected>Selecione uma condição</option>
+                                <option value="nenhum">Nenhuma Abaixo</option>
+                                <option value="cardiopatia">Cardiopatia Grave (Doença Cardíaca Severa)</option>
+                                <option value="visual">Deficiência Visual Severa (Acuidades abaixo do exigido)</option>
+                                <option value="mental">Doença Psiquiátrica Crônica (Ex: Esquizofrenia, Transtornos Graves)</option>
+                                <option value="cancer">Câncer Ativo ou em Tratamento (Neoplasia Maligna)</option>
+                                <option value="imunodeficiencia">Imunodeficiência Severa (Ex: HIV em estágio avançado)</option>
+                                <option value="motora">Perda de Membros ou Função Motora Grave</option>
+                                <option value="auditiva">Perda Auditiva Bilateral Significativa</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="flex space-x-4 mt-6">
+                        <button type="submit" class="btn-primary bg-yellow-600 text-white p-3 rounded-lg font-semibold w-full">
+                            Verificar Situação
+                        </button>
+                        <button type="button" onclick="showView('home')" class="btn-primary bg-gray-500 text-white p-3 rounded-lg font-semibold w-1/3">
+                            Voltar
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- View 5: Result Page -->
+            <section id="resultado-view" class="view hidden">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-2" id="resultado-titulo">Resultado da Simulação</h2>
+                
+                <div id="resultado-content" class="text-lg p-6 rounded-lg mb-6">
+                    <!-- O conteúdo do resultado será injetado aqui pelo JavaScript -->
+                </div>
+
+                <h3 class="text-xl font-semibold text-gray-700 mb-4">Informações Fornecidas:</h3>
+                <div id="dados-fornecidos" class="bg-gray-100 p-4 rounded-lg text-sm space-y-1">
+                    <!-- Dados do formulário serão injetados aqui -->
+                </div>
+
+                <button type="button" onclick="showView('home')" class="btn-primary bg-gray-700 text-white p-3 rounded-lg font-semibold w-full mt-8">
+                    Voltar para o Início
+                </button>
+            </section>
+
+            <!-- Modais (para mensagens de erro/aviso, substituindo alerts) -->
+            <div id="modal-message" class="fixed inset-0 bg-gray-900 bg-opacity-75 hidden items-center justify-center p-4 z-50">
+                <div class="bg-white p-6 rounded-lg shadow-2xl w-full max-w-sm">
+                    <h3 id="modal-title" class="text-xl font-bold mb-3 text-red-600">Erro de Data</h3>
+                    <p id="modal-text" class="text-gray-700 mb-4">Por favor, insira uma data de nascimento válida.</p>
+                    <button onclick="hideModal()" class="w-full bg-red-600 text-white py-2 rounded-md font-semibold hover:bg-red-700">
+                        Entendi
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+    <!-- Carrega a lógica JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
